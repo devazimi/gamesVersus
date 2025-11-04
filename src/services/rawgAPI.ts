@@ -1,0 +1,16 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+export const rawgAPI = createApi({
+  reducerPath: "rawgAPI",
+  baseQuery: fetchBaseQuery({ baseUrl: "https://api.rawg.io/api/" }),
+  endpoints: (builder) => ({
+    searchGames: builder.query({
+      query: (searchTerm) => {
+        const term = searchTerm || "";
+        return `games?key=${import.meta.env.VITE_RAWG_KEY}&search=${term}`;
+      },
+    }),
+  }),
+});
+
+export const { useSearchGamesQuery } = rawgAPI;
