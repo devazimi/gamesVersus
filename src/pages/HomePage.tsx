@@ -1,6 +1,19 @@
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, Button, List, ListItem, TextField, Typography } from "@mui/material";
+import { useState } from "react";
+
+import { useSearchGamesQuery } from "../services/rawgAPI";
 
 const HomePage = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const { data, error, isLoading } = useSearchGamesQuery(searchTerm, {
+    skip: searchTerm.length < 2,
+  });
+
+  interface Game {
+    id: number;
+    name: string;
+  }
+
   return (
     <>
       <Box
@@ -29,7 +42,20 @@ const HomePage = () => {
             width: "600px",
             borderRadius: 5,
           }}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
+        {isLoading && <Typography color="white" >Loading...</Typography>}
+        {error && <Typography color='white'>Error fetching data!</Typography>}
+        {data && (
+          <List>
+            {data.results.map((game: Game) => (
+              <ListItem key={game.id}>
+                <Typography color="white">{game.name}</Typography>
+              </ListItem>
+            ))}
+          </List>
+        )}
         <TextField
           label="Second Game"
           variant="filled"
