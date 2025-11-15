@@ -1,19 +1,7 @@
 import { Typography, Grid, Card, CardContent, CardMedia } from "@mui/material";
+import type { Game, Props } from "../types/rawgResultsTypes";
 
-interface Game {
-  id: number;
-  name: string;
-  background_image: string;
-  released: string;
-}
-
-interface Props {
-  results: Game[] | null | undefined;
-  error: unknown;
-  isLoading: boolean;
-}
-
-const SearchResults = ({ results, error, isLoading }: Props) => {
+const SecondSearchResults = ({ results, error, isLoading, onSelect }: Props) => {
   if (isLoading) {
     return <Typography color="white">Loading...</Typography>;
   }
@@ -36,6 +24,7 @@ const SearchResults = ({ results, error, isLoading }: Props) => {
         {results.map((game: Game) => (
           <Grid key={game.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <Card
+              onClick={() => onSelect(game.name)}
               sx={{
                 backgroundColor: "#1e1e1e",
                 borderRadius: 3,
@@ -47,6 +36,7 @@ const SearchResults = ({ results, error, isLoading }: Props) => {
                 "&:hover": {
                   transform: "scale(1.04)",
                   boxShadow: "0 0 20px rgba(0,188,212,0.4)",
+                  cursor: 'pointer'
                 },
               }}
             >
@@ -69,16 +59,17 @@ const SearchResults = ({ results, error, isLoading }: Props) => {
                   {game.name}
                 </Typography>
                 <Typography variant="body2" sx={{ color: "gray", mt: 0.5 }}>
-                  {game.released ? game.released.split("-")[0] : "سال نامشخص"}
+                  {game.released
+                    ? game.released.split("-")[0]
+                    : "unknown released date"}
                 </Typography>
               </CardContent>
             </Card>
           </Grid>
         ))}
       </Grid>
-      {/* )} */}
     </>
   );
 };
 
-export default SearchResults;
+export default SecondSearchResults;
