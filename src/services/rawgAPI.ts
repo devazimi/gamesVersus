@@ -10,7 +10,10 @@ export const rawgAPI = createApi({
         return `games?key=${import.meta.env.VITE_RAWG_KEY}&search=${term}`;
       },
     }),
+    gameDetails: builder.query({
+      query: (id) => `games/${id}?key=${import.meta.env.VITE_RAWG_KEY}`,
+    }),
   }),
 });
 
-export const { useSearchGamesQuery } = rawgAPI;
+export const { useSearchGamesQuery, useGameDetailsQuery } = rawgAPI;

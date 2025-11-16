@@ -24,7 +24,7 @@ const FirstSearchResults = ({ results, error, isLoading, onSelect }: Props) => {
         {results.map((game: Game) => (
           <Grid key={game.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
             <Card
-              onClick={() => onSelect(game.name)}
+              onClick={() => onSelect(game)}
               sx={{
                 backgroundColor: "#1e1e1e",
                 borderRadius: 3,

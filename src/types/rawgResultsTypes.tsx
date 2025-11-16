@@ -9,5 +9,5 @@ export interface Props {
   results: Game[] | null | undefined;
   error: unknown;
   isLoading: boolean;
-  onSelect: (name: string) => void;
+  onSelect: (game: Game) => void;
 }

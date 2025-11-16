@@ -10,14 +10,19 @@ import {
   Divider,
 } from "@mui/material";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useSearchGamesQuery } from "../services/rawgAPI";
 import FirstSearchResults from "../components/FirstSearchResults";
 import SecondSearchResults from "../components/SecondSearchResults";
+import { type Game } from "../types/rawgResultsTypes";
 
 const HomePage = () => {
+  const navigate = useNavigate();
+
   // First Search
   const [firstSearchTerm, setFirstSearchTerm] = useState("");
   const [showFirstResults, setShowFirstResults] = useState(false);
+  const [firstGame, setFirstGame] = useState<Game | null>(null);
   const {
     data: firstData,
     error: firstError,
@@ -29,6 +34,7 @@ const HomePage = () => {
   // Second Search
   const [secondSearchTerm, setSecondSearchTerm] = useState("");
   const [showSecondResults, setShowSecondResults] = useState(false);
+  const [secondGame, setSecondGame] = useState<Game | null>(null);
   const {
     data: secondData,
     error: secondError,
@@ -108,8 +114,9 @@ const HomePage = () => {
                     results={firstData?.results}
                     error={firstError}
                     isLoading={firstIsLoading}
-                    onSelect={(name) => {
-                      setFirstSearchTerm(name);
+                    onSelect={(game) => {
+                      setFirstGame(game);
+                      setFirstSearchTerm(game.name);
                       setShowFirstResults(false);
                     }}
                   />
@@ -131,12 +138,10 @@ const HomePage = () => {
                   placeholder="Type to search..."
                   variant="filled"
                   fullWidth
-                  InputProps={{
-                    sx: {
-                      background: "rgba(60,60,60,0.8)",
-                      borderRadius: 2,
-                      "& input": { color: "white" },
-                    },
+                  sx={{
+                    background: "rgba(60,60,60,0.8)",
+                    borderRadius: 2,
+                    "& input": { color: "white" },
                   }}
                   value={secondSearchTerm}
                   onChange={(e) => {
@@ -152,8 +157,9 @@ const HomePage = () => {
                     results={secondData?.results}
                     error={secondError}
                     isLoading={secondIsLoading}
-                    onSelect={(name) => {
-                      setSecondSearchTerm(name);
+                    onSelect={(game) => {
+                      setSecondGame(game);
+                      setSecondSearchTerm(game.name);
                       setShowSecondResults(false);
                     }}
                   />
@@ -164,6 +170,12 @@ const HomePage = () => {
               <Button
                 variant="contained"
                 size="large"
+                onClick={() => navigate('/versus', {
+                  state: {
+                    firstId: firstGame?.id,
+                    secondId: secondGame?.id,
+                  }
+                })}
                 sx={{
                   background: "linear-gradient(45deg, #009ffd, #2a2a72)",
                   borderRadius: 3,
