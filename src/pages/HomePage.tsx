@@ -170,12 +170,14 @@ const HomePage = () => {
               <Button
                 variant="contained"
                 size="large"
-                onClick={() => navigate('/versus', {
-                  state: {
-                    firstId: firstGame?.id,
-                    secondId: secondGame?.id,
-                  }
-                })}
+                onClick={() =>
+                  navigate("/versus", {
+                    state: {
+                      firstId: firstGame?.id,
+                      secondId: secondGame?.id,
+                    },
+                  })
+                }
                 sx={{
                   background: "linear-gradient(45deg, #009ffd, #2a2a72)",
                   borderRadius: 3,
